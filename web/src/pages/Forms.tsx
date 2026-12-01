@@ -127,7 +127,7 @@ export function WhoAreYou() {
           <ChipPicker options={opts} value={picked} onChange={setPicked} />
           <div className="grid gap-5 md:grid-cols-2">
             <div><label className="label">Shop / Business Name</label><input className="input" required value={f.shopName} onChange={(e) => setF({ ...f, shopName: e.target.value })} placeholder="Enter name" /></div>
-            <div><label className="label">PIN Code</label><input className="input" inputMode="numeric" maxLength={6} required value={f.postalCode} onChange={(e) => setF({ ...f, postalCode: e.target.value.replace(/\D/g, '') })} placeholder="Enter PIN code" /></div>
+            <div><label className="label">PIN Code</label><input className="input" inputMode="numeric" maxLength={6} pattern="\d{6}" title="Enter a 6-digit PIN code" required value={f.postalCode} onChange={(e) => setF({ ...f, postalCode: e.target.value.replace(/\D/g, '') })} placeholder="Enter PIN code" /></div>
             <div className="md:col-span-2"><label className="label">Complete Address</label><textarea className="input min-h-24" required value={f.completeAddress} onChange={(e) => setF({ ...f, completeAddress: e.target.value })} placeholder="Enter address" /></div>
           </div>
           {view}
@@ -237,8 +237,8 @@ export function RequestSomething() {
           <ChipPicker options={opts} value={sub} onChange={setSub} multi={false} />
           <div className="grid gap-5 md:grid-cols-2">
             <div><label className="label">Name</label><input className="input" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-            <div><label className="label">Phone</label><input className="input" required inputMode="numeric" maxLength={10} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value.replace(/\D/g, '') })} /></div>
-            <div><label className="label">PIN Code</label><input className="input" required inputMode="numeric" maxLength={6} value={f.postalCode} onChange={(e) => setF({ ...f, postalCode: e.target.value.replace(/\D/g, '') })} /></div>
+            <div><label className="label">Phone</label><input className="input" required inputMode="numeric" maxLength={10} pattern="\d{10}" title="Enter a 10-digit phone number" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value.replace(/\D/g, '') })} /></div>
+            <div><label className="label">PIN Code</label><input className="input" required inputMode="numeric" maxLength={6} pattern="\d{6}" title="Enter a 6-digit PIN code" value={f.postalCode} onChange={(e) => setF({ ...f, postalCode: e.target.value.replace(/\D/g, '') })} /></div>
             <div><label className="label">Address</label><input className="input" required value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>
             <div className="md:col-span-2"><label className="label">Description</label><textarea className="input min-h-28" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
           </div>
