@@ -4,8 +4,9 @@ const Ctx = createContext<{ city: string; setCity: (c: string) => void; pincode?
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [city, setCityState] = useState(() => localStorage.getItem('ns_city') ?? 'Bengaluru')
-  const [pincode, setPincode] = useState<number | undefined>()
+  const [pincode, setPincodeState] = useState<number | undefined>(() => Number(localStorage.getItem('ns_pincode')) || undefined)
   const setCity = (c: string) => { localStorage.setItem('ns_city', c); setCityState(c) }
+  const setPincode = (p?: number) => { if (p) localStorage.setItem('ns_pincode', String(p)); else localStorage.removeItem('ns_pincode'); setPincodeState(p) }
   return <Ctx.Provider value={{ city, setCity, pincode, setPincode }}>{children}</Ctx.Provider>
 }
 

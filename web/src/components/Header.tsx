@@ -14,7 +14,14 @@ const FIND = [
 ]
 
 export function LocationSelect({ dark = false }: { dark?: boolean }) {
-  const { city, setCity } = useLocationCtx()
+  const { city, setCity, pincode, setPincode } = useLocationCtx()
+  const [pin, setPin] = useState(pincode ? String(pincode) : '')
+  const onPin = (v: string) => {
+    const digits = v.replace(/\D/g, '').slice(0, 6)
+    setPin(digits)
+    if (digits.length === 6) setPincode(Number(digits))
+    else if (!digits) setPincode(undefined)
+  }
   return (
     <label className={`flex items-center gap-1 text-sm ${dark ? 'text-navy' : 'text-white'}`}>
       <Icon icon="mdi:map-marker-outline" className="text-brand" width={18} />
@@ -26,6 +33,14 @@ export function LocationSelect({ dark = false }: { dark?: boolean }) {
       >
         {CITIES.map((c) => <option key={c}>{c}</option>)}
       </select>
+      <input
+        aria-label="PIN code"
+        inputMode="numeric"
+        placeholder="PIN"
+        value={pin}
+        onChange={(e) => onPin(e.target.value)}
+        className={`ml-1 w-16 border-b bg-transparent text-sm outline-none ${dark ? 'border-navy/40 placeholder:text-navy/50' : 'border-white/50 placeholder:text-white/60'}`}
+      />
     </label>
   )
 }
