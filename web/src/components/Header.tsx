@@ -67,7 +67,7 @@ export default function Header({ showSearch = true }: { showSearch?: boolean }) 
           <div className="relative" onMouseLeave={() => setFindOpen(false)}>
             <button
               className="flex items-center gap-1 text-[15px] text-white hover:text-brand"
-              onClick={() => setFindOpen((v) => !v)}
+              onClick={() => setFindOpen(true)}
               onMouseEnter={() => setFindOpen(true)}
             >
               Find <Icon icon="mdi:chevron-down" />
