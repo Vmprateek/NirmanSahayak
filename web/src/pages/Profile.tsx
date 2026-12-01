@@ -23,12 +23,12 @@ export default function Profile({ own = false }: { own?: boolean }) {
     if (!user) return
     try {
       await api.updateUser({ userId: user.userId, ...form })
+      setUser({ ...user, ...form })
       setMsg('Profile updated')
+      setEdit(false)
     } catch (e) {
       setMsg((e as Error).message)
     }
-    setUser({ ...user, ...form })
-    setEdit(false)
   }
 
   if (own && !user) {
