@@ -82,7 +82,7 @@ function useSubmit() {
   return { busy, run, view }
 }
 
-function LoginGate({ children }: { children: ReactNode }) {
+export function LoginGate({ children }: { children: ReactNode }) {
   const { user, openLogin } = useAuth()
   if (user) return <>{children}</>
   return (

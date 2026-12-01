@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth'
 import { GALLERY } from '../lib/data'
 import type { Provider } from '../lib/types'
 import { api } from '../lib/api'
+import { LoginGate } from './Forms'
 
 const TABS = ['About', 'Review', 'Services', 'Gallery'] as const
 
@@ -28,6 +29,15 @@ export default function Profile({ own = false }: { own?: boolean }) {
     }
     setUser({ ...user, ...form })
     setEdit(false)
+  }
+
+  if (own && !user) {
+    return (
+      <>
+        <PageHero title="My Profile" subtitle="Manage your Nirman Sahayak profile" crumbs={[{ label: 'Profile' }]} />
+        <section className="container-page py-16"><LoginGate>{null}</LoginGate></section>
+      </>
+    )
   }
 
   return (
