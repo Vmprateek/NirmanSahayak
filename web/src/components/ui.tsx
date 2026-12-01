@@ -63,8 +63,8 @@ export function SearchBar({ value, onChange, onSubmit, placeholder = 'Search...'
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSubmit() }} className="mx-auto flex max-w-2xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
       <span className="grid place-items-center pl-4 text-muted"><Icon icon="mdi:magnify" width={20} /></span>
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="flex-1 px-3 py-3 text-sm outline-none" />
-      <button className="bg-brand px-8 text-sm font-medium hover:bg-brand-dark">Search</button>
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 px-3 py-3 text-sm outline-none" />
+      <button className="shrink-0 bg-brand px-4 text-sm font-medium hover:bg-brand-dark sm:px-8">Search</button>
     </form>
   )
 }

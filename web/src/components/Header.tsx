@@ -57,12 +57,12 @@ export default function Header({ showSearch = true }: { showSearch?: boolean }) 
 
   return (
     <header className="absolute inset-x-0 top-0 z-30 border-b border-white/20">
-      <div className="container-page flex h-[94px] items-center gap-8">
+      <div className="container-page flex h-[94px] items-center gap-4 sm:gap-8">
         <Link to="/" className="shrink-0">
-          <img src="/assets/logo.png" alt="Nirman Sahayak" className="h-[84px] w-[111px] object-contain" />
+          <img src="/assets/logo.png" alt="Nirman Sahayak" className="h-[60px] w-[80px] object-contain sm:h-[84px] sm:w-[111px]" />
         </Link>
-        <nav className="ml-auto flex items-center gap-9">
-          <NavLink to="/" end className={linkCls}>Home</NavLink>
+        <nav className="ml-auto flex items-center gap-4 sm:gap-9">
+          <NavLink to="/" end className={(a) => `${linkCls(a)} hidden sm:inline`}>Home</NavLink>
           <NavLink to="/about" className={linkCls}>About Us</NavLink>
           <div className="relative" onMouseLeave={() => setFindOpen(false)}>
             <button
@@ -116,7 +116,7 @@ export default function Header({ showSearch = true }: { showSearch?: boolean }) 
             )}
           </div>
         ) : (
-          <button onClick={openLogin} className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-navy hover:bg-brand-dark">
+          <button onClick={openLogin} className="shrink-0 whitespace-nowrap rounded-lg bg-brand px-3 py-2.5 text-sm font-medium text-navy hover:bg-brand-dark sm:px-5">
             Login / Sign Up
           </button>
         )}
