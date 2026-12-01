@@ -101,4 +101,5 @@ export interface Activity {
   material: Record<string, unknown>[]
   work: Record<string, unknown>[]
   openRequests: Record<string, unknown>[]
+  sample?: boolean
 }

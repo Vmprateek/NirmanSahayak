@@ -14,22 +14,25 @@ export default function Activity() {
   const { user, openLogin } = useAuth()
   const nav = useNavigate()
   const [items, setItems] = useState<Listing[] | null>(null)
+  const [sample, setSample] = useState(false)
   const [tab, setTab] = useState<(typeof TABS)[number]>('All')
 
   useEffect(() => {
     if (!user) return
-    api.activity(user.userId).then((a) => setItems([
+    api.activity(user.userId).then((a) => { setSample(!!a.sample); setItems([
       ...a.work.map((w) => fromWork(w as Work)),
       ...a.material.map((m) => fromMaterial(m as Material)),
       ...a.machinery.map((m) => fromMachinery(m as Machinery)),
       ...a.openRequests.map((r) => fromRequest(r as OpenRequest)),
-    ]))
+    ]) })
   }, [user])
 
   const del = async (l: Listing) => {
     if (l.id == null || !confirm('Delete this post?')) return
     const fn = { work: api.deleteWork, materials: api.deleteMaterial, machinery: api.deleteMachinery, requests: api.deleteOpenRequest }[l.kind]
-    try { await fn(l.id) } catch (e) { alert((e as Error).message); return }
+    if (!sample) {
+      try { await fn(l.id) } catch (e) { alert((e as Error).message); return }
+    }
     setItems((it) => it?.filter((x) => x !== l) ?? null)
   }
 

@@ -106,7 +106,7 @@ export const api = {
     } catch (e) {
       if (!USE_DEMO_FALLBACK) throw e
       setDemo(true)
-      return { ...empty, work: mockWorks.slice(0, 4) as unknown as Record<string, unknown>[] }
+      return { ...empty, work: mockWorks.slice(0, 4) as unknown as Record<string, unknown>[], sample: true }
     }
   },
 
