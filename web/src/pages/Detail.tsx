@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react'
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { Carousel, Loading } from '../components/ui'
+import { Carousel, Empty, Loading } from '../components/ui'
 import { KIND_META, type Kind, type Listing } from '../lib/adapters'
 import { GALLERY } from '../lib/data'
 import { loadListings } from './Listings'
@@ -21,14 +21,19 @@ export default function Detail({ kind }: { kind: Kind }) {
   const { id } = useParams()
   const { state } = useLocation() as { state: Listing | null }
   const [item, setItem] = useState<Listing | null>(state)
+  const [missing, setMissing] = useState(false)
   const [showContact, setShowContact] = useState(false)
 
   useEffect(() => {
     if (state) return
-    loadListings(kind).then((all) => setItem(all.find((l, k) => String(l.id ?? k) === id) ?? null))
+    loadListings(kind).then((all) => {
+      const found = all.find((l, k) => String(l.id ?? k) === id) ?? null
+      setItem(found)
+      setMissing(!found)
+    })
   }, [kind, id, state])
 
-  if (!item) return <><PageHero title="View Details" crumbs={[{ label: meta.label, to: `/${kind}` }, { label: 'Details' }]} /><Loading /></>
+  if (!item) return <><PageHero title="View Details" crumbs={[{ label: meta.label, to: `/${kind}` }, { label: 'Details' }]} />{missing ? <Empty text="This listing could not be found." /> : <Loading />}</>
 
   const gallery = item.images.length ? item.images : kind === 'requests' ? [] : GALLERY
   return (
