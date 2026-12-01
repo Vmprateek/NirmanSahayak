@@ -173,16 +173,16 @@ export function AddListing({ kind }: { kind: AddKind }) {
   const nav = useNavigate()
   const [files, setFiles] = useState<File[]>([])
   const [type, setType] = useState<string[]>([])
-  const [f, setF] = useState({ name: user?.userName ?? '', description: '', price: '', address: '', labours: '', shopName: '' })
+  const [f, setF] = useState({ name: user?.userName ?? '', description: '', price: '', address: '', labours: '' })
   const { busy, run, view } = useSubmit()
   const opts = kind === 'work' ? WORK_CATEGORIES.map((c) => c.name) : kind === 'material' ? MATERIALS.map((m) => m.name) : MACHINERIES.map((m) => m.name)
   const title = kind === 'work' ? 'Add Work' : kind === 'material' ? 'Add Materials' : 'Add Machinery'
 
   const submit = () => run(async () => {
     const price = Number(f.price) || undefined
-    if (kind === 'work') await api.saveWork({ name: f.name, typeOfWork: type[0], workDescription: f.description, workAddress: f.address, quotedPrice: price, noOfLabours: Number(f.labours) || undefined, userId: user?.userId }, files)
+    if (kind === 'work') await api.saveWork({ name: f.name, typeOfWork: type[0], workDescription: f.description, completeAddress: f.address, quotedPrice: price, noOfLabours: Number(f.labours) || undefined, user: { userId: user?.userId } }, files)
     else if (kind === 'material') await api.saveMaterial({ typeOfMaterial: type[0], materialDescription: f.description, quotedPrice: price, user: { userId: user?.userId } }, files)
-    else await api.saveMachinery({ shopName: f.shopName, shopAddress: f.address, typeOfMachinery: type[0], machineryDescription: f.description, quotedPrice: price, userId: user?.userId }, files)
+    else await api.saveMachinery({ typeOfMachinery: type[0], machineryDescription: f.description, quotedPrice: price, user: { userId: user?.userId } }, files)
   }, 'Posted successfully').then((ok) => ok && setTimeout(() => nav('/activity'), 800))
 
   return (
@@ -196,9 +196,8 @@ export function AddListing({ kind }: { kind: AddKind }) {
           <div className="grid gap-5 md:grid-cols-2">
             {kind === 'work' && <div><label className="label">Name</label><input className="input" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>}
             {kind === 'work' && <div><label className="label">Number of Labours</label><input className="input" inputMode="numeric" value={f.labours} onChange={(e) => setF({ ...f, labours: e.target.value.replace(/\D/g, '') })} /></div>}
-            {kind === 'machinery' && <div><label className="label">Shop Name</label><input className="input" required value={f.shopName} onChange={(e) => setF({ ...f, shopName: e.target.value })} /></div>}
             <div><label className="label">Quoted Price (₹)</label><input className="input" inputMode="decimal" required value={f.price} onChange={(e) => setF({ ...f, price: e.target.value.replace(/[^\d.]/g, '') })} /></div>
-            {kind !== 'material' && <div className="md:col-span-2"><label className="label">Address</label><input className="input" required value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>}
+            {kind === 'work' && <div className="md:col-span-2"><label className="label">Address</label><input className="input" required value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>}
             <div className="md:col-span-2"><label className="label">Description</label><textarea className="input min-h-28" required value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
           </div>
           <Photos files={files} setFiles={setFiles} />
