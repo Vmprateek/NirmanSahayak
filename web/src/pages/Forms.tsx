@@ -105,7 +105,7 @@ export function WhoAreYou() {
   const label = role === 'service' ? 'Service Provider' : role === 'material' ? 'Material Vendor' : 'Machinery Vendor'
 
   const submit = () => run(async () => {
-    const base = { shopName: f.shopName, completeAddress: f.completeAddress, postalCode: Number(f.postalCode) || undefined, userId: user?.userId }
+    const base = { shopName: f.shopName, completeAddress: f.completeAddress, postalCode: Number(f.postalCode) || undefined, user: { userId: user?.userId } }
     if (role === 'service') await api.saveServiceProvider({ ...base, serviceNames: picked.map((serviceName) => ({ serviceName })) })
     else if (role === 'material') await api.saveMaterialVendor({ ...base, materialNames: picked.map((materialName) => ({ materialName })) })
     else await api.saveMachineryVendor({ ...base, machineryNames: picked.map((machineryName) => ({ machineryName })) })
