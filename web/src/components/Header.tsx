@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { CITIES } from '../lib/data'
@@ -49,6 +49,7 @@ export default function Header({ showSearch = true }: { showSearch?: boolean }) 
   const { user, openLogin, setUser } = useAuth()
   const [menu, setMenu] = useState(false)
   const [findOpen, setFindOpen] = useState(false)
+  const findPointer = useRef('')
   const [q, setQ] = useState('')
   const nav = useNavigate()
 
@@ -67,8 +68,13 @@ export default function Header({ showSearch = true }: { showSearch?: boolean }) 
           <div className="relative" onMouseLeave={() => setFindOpen(false)}>
             <button
               className="flex items-center gap-1 text-[15px] text-white hover:text-brand"
-              onClick={() => setFindOpen(true)}
-              onMouseEnter={() => setFindOpen(true)}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') setFindOpen(true) }}
+              onPointerDown={(e) => { findPointer.current = e.pointerType }}
+              onClick={() => {
+                const mouse = findPointer.current === 'mouse'
+                findPointer.current = ''
+                setFindOpen((v) => mouse || !v)
+              }}
             >
               Find <Icon icon="mdi:chevron-down" />
             </button>
