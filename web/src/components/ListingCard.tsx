@@ -18,7 +18,7 @@ export default function ListingCard({ images = [], price, unit = 'hour', rows, l
   const go = (d: number) => setI((v) => (v + d + list.length) % list.length)
   const [first, ...rest] = rows
   return (
-    <article className="relative flex items-center gap-8 overflow-hidden rounded-lg bg-card px-4 py-10 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+    <article className="relative flex flex-col items-center gap-4 overflow-hidden sm:flex-row sm:gap-8 rounded-lg bg-card px-4 py-10 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
       {price != null && (
         <span className="absolute right-0 top-0 rounded-bl-[40px] bg-brand-light py-2 pl-5 pr-4 text-[11px] text-navy/80">₹{price}/ {unit}</span>
       )}
@@ -27,7 +27,7 @@ export default function ListingCard({ images = [], price, unit = 'hour', rows, l
         <img src={list[i]} alt="" className="h-[162px] w-[175px] object-cover" />
         <button aria-label="Next image" onClick={() => go(1)} disabled={list.length < 2} className="grid h-4 w-4 place-items-center rounded-full border border-navy text-navy disabled:opacity-40"><Icon icon="mdi:chevron-right" width={12} /></button>
       </div>
-      <div className="min-w-0 flex-1 space-y-3 pr-2">
+      <div className="w-full min-w-0 flex-1 space-y-3 pr-2">
         {first && <p className="truncate text-lg font-medium text-black">{first.label} : {first.value ?? '-'}</p>}
         {rest.map((r) => (
           <p key={r.label} className="truncate text-[15px] text-navy/80">
