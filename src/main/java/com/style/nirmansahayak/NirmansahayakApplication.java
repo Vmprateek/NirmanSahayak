@@ -45,7 +45,6 @@ public class NirmansahayakApplication {
         System.out.println("=============================");
         System.out.println("Datasource URL       : " + env.getProperty("spring.datasource.url"));
         System.out.println("Datasource Username  : " + env.getProperty("spring.datasource.username"));
-        System.out.println("Datasource Password  : " + env.getProperty("spring.datasource.password"));
         System.out.println("=============================");
     }
 }
